@@ -1,0 +1,11 @@
+.site-footer {
+  margin-top: auto;
+  padding: 20px 24px 28px;
+  text-align: center;
+  color: #5d6673;
+  background: #fffdfa;
+  border-top: 1px solid rgba(28, 34, 42, 0.08);
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}

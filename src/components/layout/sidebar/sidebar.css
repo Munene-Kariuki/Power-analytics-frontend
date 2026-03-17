@@ -1,0 +1,150 @@
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 34;
+  background: rgba(10, 16, 26, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.sidebar-backdrop.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.discover-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 35;
+  width: min(380px, calc(100vw - 28px));
+  height: 100vh;
+  background: #fffdfa;
+  box-shadow: 20px 0 44px rgba(17, 24, 39, 0.14);
+  transform: translateX(-100%);
+  transition: transform 240ms ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.discover-sidebar.is-open {
+  transform: translateX(0);
+}
+
+.discover-sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 30px 18px;
+}
+
+.discover-sidebar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #1f2430;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.discover-sidebar__brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 12px 2px 12px 2px;
+  background: linear-gradient(135deg, #20a4f3, #7c3aed 55%, #ff8a00);
+  transform: rotate(45deg);
+}
+
+.discover-sidebar__close {
+  border: 0;
+  background: transparent;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: #262b36;
+  cursor: pointer;
+}
+
+.discover-sidebar__close svg,
+.discover-sidebar__item svg,
+.discover-sidebar__chevron svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.discover-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 22px 0;
+}
+
+.discover-sidebar__divider {
+  height: 1px;
+  margin: 22px 30px;
+  background: rgba(28, 34, 42, 0.12);
+}
+
+.discover-sidebar__item {
+  border: 0;
+  background: transparent;
+  color: #2a2f39;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 58px;
+  padding: 0 8px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.discover-sidebar__item:hover {
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.discover-sidebar__item-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.discover-sidebar__item-leading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discover-sidebar__chevron {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  color: #2f3640;
+}
+
+@media (max-width: 480px) {
+  .discover-sidebar {
+    width: calc(100vw - 12px);
+  }
+
+  .discover-sidebar__header {
+    padding-inline: 22px;
+  }
+
+  .discover-sidebar__nav {
+    padding-inline: 14px;
+  }
+
+  .discover-sidebar__divider {
+    margin-inline: 22px;
+  }
+}
