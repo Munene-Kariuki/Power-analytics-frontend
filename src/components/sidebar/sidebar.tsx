@@ -6,96 +6,80 @@ type SidebarProps = {
 }
 
 const primaryItems = [
-  { label: 'Discover', icon: 'home' },
-  { label: 'My Interests', icon: 'sun' },
-  { label: 'Profile', icon: 'user' },
+  { label: 'Overview', icon: 'grid' },
+  { label: 'Saved Locations', icon: 'bookmark' },
+  { label: 'Recent Searches', icon: 'clock' },
 ]
 
 const sectionItems = [
-  { label: 'Weather', icon: 'cloud', expandable: true },
-  { label: 'Play', icon: 'chess' },
-  { label: 'Sport', icon: 'ball', expandable: true },
-  { label: 'Money', icon: 'money', expandable: true },
-  { label: 'Shopping', icon: 'cart' },
-  { label: 'Community', icon: 'group' },
-  { label: 'Watch', icon: 'video' },
+  { label: 'Power', icon: 'power', expandable: true },
+  { label: 'Population', icon: 'population', expandable: true },
+  { label: 'Roads', icon: 'road', expandable: true },
+  { label: 'Infrastructure', icon: 'infrastructure', expandable: true },
+  { label: 'Economy', icon: 'economy', expandable: true },
 ]
 
 function SidebarIcon({ type }: { type: string }) {
   switch (type) {
-    case 'home':
+    case 'grid':
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 10.5L12 4l8 6.5" />
-          <path d="M7.5 9.5V20h9V9.5" />
+          <rect x="4" y="4" width="6" height="6" rx="1.4" />
+          <rect x="14" y="4" width="6" height="6" rx="1.4" />
+          <rect x="4" y="14" width="6" height="6" rx="1.4" />
+          <rect x="14" y="14" width="6" height="6" rx="1.4" />
         </svg>
       )
-    case 'sun':
+    case 'bookmark':
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2" />
-          <path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2L5.5 5.5" />
+          <path d="M7 4.5h10a1 1 0 0 1 1 1v14l-6-3-6 3v-14a1 1 0 0 1 1-1Z" />
         </svg>
       )
-    case 'user':
+    case 'clock':
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="8" r="3.6" />
-          <path d="M5.5 19.5c1.6-3.2 4-4.8 6.5-4.8s4.9 1.6 6.5 4.8" />
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 7.5v5l3 2" />
         </svg>
       )
-    case 'cloud':
+    case 'power':
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M8.5 18h8.2a3.3 3.3 0 0 0 .5-6.6A4.9 4.9 0 0 0 8 9.5 3.8 3.8 0 0 0 8.5 18Z" />
-          <path d="M6.5 18H8" />
+          <path d="M13 2.8L7.8 13h3.8L11 21.2 16.2 11h-3.8L13 2.8Z" />
         </svg>
       )
-    case 'chess':
+    case 'population':
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M8 19h8" />
-          <path d="M9.5 19l1.2-4.8-2.2-3.2 2.2-2.2 1.3 1.3 1.3-1.3 2.2 2.2-2.2 3.2 1.2 4.8" />
-          <path d="M12 6V4.3M10.7 5.2h2.6" />
+          <circle cx="9" cy="9" r="2.8" />
+          <circle cx="16.5" cy="8.5" r="2.3" />
+          <path d="M4.8 18c1.1-2.7 2.9-4.1 5.3-4.1s4.2 1.4 5.3 4.1" />
+          <path d="M14.5 17.2c.8-1.8 2.1-2.8 3.9-2.8 1 0 1.9.2 2.7.8" />
         </svg>
       )
-    case 'ball':
+    case 'road':
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="7.2" />
-          <path d="M7.5 7.5c2.8 2 6.2 3 9 3M6.8 14.2c2.5-.7 5.4-.6 8 .4M13 5c-.1 3.2 1 6.4 3 8.9" />
+          <path d="M9.5 3h5l2 18h-9l2-18Z" />
+          <path d="M12 6v2.5M12 11v2.5M12 16v2.5" />
         </svg>
       )
-    case 'money':
+    case 'infrastructure':
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3.5" y="6.5" width="17" height="11" rx="2.2" />
-          <circle cx="12" cy="12" r="2.2" />
-          <path d="M7 9.5h.01M17 14.5h.01" />
+          <path d="M4 20h16" />
+          <path d="M7 20V9l5-3 5 3v11" />
+          <path d="M10 12h.01M14 12h.01M10 15h.01M14 15h.01" />
         </svg>
       )
-    case 'cart':
+    case 'economy':
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 5h2l2 9h9l2-7H7" />
-          <circle cx="10" cy="18.2" r="1.2" />
-          <circle cx="17" cy="18.2" r="1.2" />
-        </svg>
-      )
-    case 'group':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="8" cy="9" r="2.5" />
-          <circle cx="16.5" cy="8.5" r="2.2" />
-          <path d="M3.8 18c1-2.5 2.8-3.8 5.1-3.8s4.1 1.3 5.1 3.8" />
-          <path d="M14.5 17.2c.7-1.9 2.1-2.9 4-2.9 1 0 1.9.3 2.7.8" />
-        </svg>
-      )
-    case 'video':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="4" y="6.5" width="13" height="11" rx="2.2" />
-          <path d="M10 10l3.8 2-3.8 2V10Z" />
+          <path d="M5 18V10" />
+          <path d="M10 18V6" />
+          <path d="M15 18v-4" />
+          <path d="M20 18V8" />
         </svg>
       )
     default:
@@ -129,21 +113,21 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       />
 
       <aside
-        id="discover-sidebar"
+        id="explore-sidebar"
         className={`discover-sidebar${isOpen ? ' is-open' : ''}`}
         aria-hidden={!isOpen}
       >
         <div className="discover-sidebar__header">
           <div className="discover-sidebar__brand">
             <div className="discover-sidebar__brand-mark" aria-hidden="true" />
-            <span>msn</span>
+            <span>yaspi</span>
           </div>
 
           <button
             type="button"
             className="discover-sidebar__close"
             onClick={onClose}
-            aria-label="Close discover panel"
+            aria-label="Close explore panel"
           >
             <CloseIcon />
           </button>

@@ -1,27 +1,41 @@
 import { useState } from 'react'
-import { Footer } from '../components/layout/footer/footer'
-import { Header } from '../components/layout/header/header'
-import { Sidebar } from '../components/layout/sidebar/sidebar'
-import { DashboardPage } from '../features/dashboard/pages/dashboard'
-import './App.css'
+import { Header } from '../components/layout/header'
+import { Footer } from '../components/layout/footer'
+import { Sidebar } from '../components/sidebar/sidebar'
+import { InsightPanel } from '../components/insight-panel/insight-panel'
+import './layout.css'
 
-function App() {
+export default function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
 
   return (
     <div className="app-shell">
-      <Header
-        isSidebarOpen={isSidebarOpen}
-        onDiscoverClick={() => setIsSidebarOpen((open) => !open)}
-      />
       <Sidebar
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
       />
-      <DashboardPage />
+
+      <Header
+        isSidebarOpen={isSidebarOpen}
+        onExploreClick={() => setIsSidebarOpen((prev) => !prev)}
+      />
+
+      <main className="app-main">
+        <InsightPanel />
+
+        <section className="app-content">
+          <div className="app-content__placeholder">
+            <h1>Business Location Intelligence Dashboard</h1>
+            <p>
+              This platform helps assess business setup viability using power
+              reliability, population characteristics, road connectivity, and
+              road type insights.
+            </p>
+          </div>
+        </section>
+      </main>
+
       <Footer />
     </div>
   )
 }
-
-export default App
